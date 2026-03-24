@@ -1,0 +1,21 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Tailwind CSS v4 configuration
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import "tailwindcss";
+
+@theme {
+    /* Extend default theme with neural palette */
+    --color-neural-cyan: #22d3ee;
+    --color-neural-purple: #a855f7;
+    --color-neural-blue: #3b82f6;
+    --color-neural-amber: #f59e0b;
+    --color-neural-emerald: #10b981;
+    --color-brain-dark: #0B0F19;
+    --color-brain-mid: #0f1526;
+
+    --font-space: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'Space Mono', monospace;
+
+    --radius-glass: 16px;
+}

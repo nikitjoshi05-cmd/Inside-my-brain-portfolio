@@ -1,26 +1,332 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   globals.css — "Inside My Brain" Design System
+   Tailwind v4 uses @import "tailwindcss" — NOT @tailwind directives
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+/* Tailwind v4 single import */
 @import "tailwindcss";
 
+/* ── CSS Custom Properties ─────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0B0F19;
+  --bg-secondary: #0f1526;
+  --bg-tertiary: #121929;
+
+  --cyan: #22d3ee;
+  --cyan-dim: #0e7490;
+  --purple: #a855f7;
+  --purple-dim: #7e22ce;
+  --blue: #3b82f6;
+  --blue-dim: #1d4ed8;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+
+  --glass-bg: rgba(15, 21, 38, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-blur: 20px;
+
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── CRITICAL: Full-screen reset ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: fixed;
+  /* prevents mobile bounce scroll */
+  inset: 0;
+}
+
+/* Ensure the Next.js root div is also full-screen */
+#__next,
+[data-nextjs-scroll-focus-boundary] {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Custom Scrollbar (for panels only) ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-dim);
+  border-radius: 99px;
+}
+
+/* ── Grain / Noise Texture Overlay ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px;
+}
+
+/* ── Ambient Radial Gradient ──────────────────────────────────────────────── */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(34, 211, 238, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 80% 70%, rgba(168, 85, 247, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+  animation: ambientShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambientShift {
+  0% {
+    opacity: 0.8;
+    transform: scale(1) translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-1%);
+  }
+
+  100% {
+    opacity: 0.8;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Glassmorphism ────────────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.glass-strong {
+  background: rgba(11, 15, 25, 0.88);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-xl);
+}
+
+/* ── Glow Text ────────────────────────────────────────────────────────────── */
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.7), 0 0 40px rgba(34, 211, 238, 0.3);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.7), 0 0 40px rgba(168, 85, 247, 0.3);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.7), 0 0 40px rgba(59, 130, 246, 0.3);
+}
+
+/* ── Glow Box Shadows ─────────────────────────────────────────────────────── */
+.glow-cyan {
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35), 0 0 60px rgba(34, 211, 238, 0.12);
+}
+
+.glow-purple {
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), 0 0 60px rgba(168, 85, 247, 0.12);
+}
+
+.glow-blue {
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.35), 0 0 60px rgba(59, 130, 246, 0.12);
+}
+
+.glow-amber {
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.35), 0 0 60px rgba(245, 158, 11, 0.12);
+}
+
+.glow-green {
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.35), 0 0 60px rgba(16, 185, 129, 0.12);
+}
+
+/* ── Pulse ────────────────────────────────────────────────────────────────── */
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.pulse {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* ── Cursor Glow ──────────────────────────────────────────────────────────── */
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+  mix-blend-mode: screen;
+}
+
+/* ── Monospace label ──────────────────────────────────────────────────────── */
+.mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* ── Panel scrollable container ──────────────────────────────────────────── */
+.panel-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cyan-dim) transparent;
+}
+
+/* ── Tech tag pill ────────────────────────────────────────────────────────── */
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-family: 'Space Mono', monospace;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+/* ── Project card status badges ────────────────────────────────────────────── */
+.status-live {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.status-wip {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.status-research {
+  color: #a855f7;
+  border-color: rgba(168, 85, 247, 0.35);
+  background: rgba(168, 85, 247, 0.08);
+}
+
+/* ── Mobile nav item shimmer ──────────────────────────────────────────────── */
+.mobile-nav-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-nav-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.mobile-nav-item:hover::after {
+  transform: translateX(100%);
+}
+
+/* ── Chat terminal ────────────────────────────────────────────────────────── */
+.chat-terminal {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.chat-bubble-user {
+  color: var(--cyan);
+}
+
+.chat-bubble-ai {
+  color: var(--text-secondary);
+}
+
+/* ── CRT scanlines overlay ────────────────────────────────────────────────── */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 3px);
+  pointer-events: none;
+}
+
+/* ── Z-index scale ────────────────────────────────────────────────────────── */
+.z-canvas {
+  z-index: 1;
+}
+
+.z-ui {
+  z-index: 10;
+}
+
+.z-panel {
+  z-index: 20;
+}
+
+.z-overlay {
+  z-index: 30;
+}
+
+.z-cursor {
+  z-index: 9999;
 }
